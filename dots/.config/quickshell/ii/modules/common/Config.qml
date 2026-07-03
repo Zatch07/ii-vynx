@@ -429,6 +429,9 @@ Singleton {
                             id: "system_tray"
                         },
                         {
+                            id: "bluetooth_devices"
+                        },
+                        {
                             id: "dashboard_panel_button"
                         }
                     ]

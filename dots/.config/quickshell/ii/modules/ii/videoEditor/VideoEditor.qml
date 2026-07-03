@@ -20,6 +20,7 @@ FloatingWindow {
     color: "transparent"
     width: 1200
     height: 800
+    title: "Video Editor"
 
     MediaPlayer {
         id: player

@@ -13,6 +13,7 @@ hl.unbind("CTRL + SUPER + ALT + T")
 hl.unbind("SUPER + SUPER_L")
 hl.unbind("SUPER + SUPER_R")
 hl.unbind("SUPER + J")
+hl.unbind("SUPER + Tab")
 hl.unbind("Print")
 
 -- Unbind workspace conflicts
@@ -34,6 +35,10 @@ hl.bind("Print", hl.dsp.global("quickshell:regionScreenshot"), { locked = true, 
 hl.bind("Print", hl.dsp.exec_cmd("qs -c $qsConfig ipc call TEST_ALIVE || pidof slurp || hyprshot --freeze --clipboard-only --mode region --silent"), { locked = true })
 
 --##! Shell (Custom)
+hl.bind("SUPER + Tab", function()
+    hl.plugin.scrolloverview.overview()
+end, { description = "Shell: Scroll Overview" })
+
 hl.bind("ALT + grave", hl.dsp.global("quickshell:searchToggle"), { description = "Shell: Toggle search" })
 hl.bind("ALT + grave", hl.dsp.exec_cmd("qs -c $qsConfig ipc call TEST_ALIVE || pkill fuzzel || fuzzel"))
 

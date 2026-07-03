@@ -2,63 +2,63 @@
 theme[main_bg]=""
 
 # Main text color
-theme[main_fg]="#e3e1e9"
+theme[main_fg]="#e3e1e8"
 
 # Title color for boxes (Using primary so the category names stand out)
 theme[title]="#b8c4ff"
 
 # Highlight color for keyboard shortcuts
-theme[hi_fg]="#e4bad9"
+theme[hi_fg]="#faadf1"
 
 # Selected item background/foreground
 theme[selected_bg]="#b8c4ff"
-theme[selected_fg]="#202c61"
+theme[selected_fg]="#162972"
 
 # Inactive/disabled text (Softened so it doesn't compete with active data)
-theme[inactive_fg]="#90909a"
+theme[inactive_fg]="#8f909c"
 
 # Text atop graphs
-theme[graph_text]="#c6c5d0"
+theme[graph_text]="#c5c5d2"
 
 # Background color of percentage meters (Slightly darker for better meter contrast)
-theme[meter_bg]="#45464f"
+theme[meter_bg]="#454651"
 
 # Misc colors for processes box 
-theme[proc_misc]="#c2c5dd"
+theme[proc_misc]="#bfc5e8"
 
 # Box outline colors (Using standard outline for a clean, non-distracting UI)
-theme[cpu_box]="#90909a"
-theme[mem_box]="#90909a"
-theme[net_box]="#90909a"
-theme[proc_box]="#90909a"
+theme[cpu_box]="#8f909c"
+theme[mem_box]="#8f909c"
+theme[net_box]="#8f909c"
+theme[proc_box]="#8f909c"
 
 # Divider lines (Dimmed to keep focus on the data)
-theme[div_line]="#45464f"
+theme[div_line]="#454651"
 
 # Temperature graph colors
 theme[temp_start]="#b8c4ff"
-theme[temp_mid]="#c2c5dd"
+theme[temp_mid]="#bfc5e8"
 theme[temp_end]="#ffb4ab"
 
 # CPU graph colors
 theme[cpu_start]="#b8c4ff"
-theme[cpu_mid]="#c2c5dd"
+theme[cpu_mid]="#bfc5e8"
 theme[cpu_end]="#ffb4ab"
 
 # Mem/Disk free meter
-theme[free_start]="#374379"
+theme[free_start]="#4e5fa9"
 theme[free_mid]=""
 theme[free_end]="#b8c4ff"
 
 # Mem/Disk cached meter
-theme[cached_start]="#424659"
+theme[cached_start]="#424865"
 theme[cached_mid]=""
-theme[cached_end]="#c2c5dd"
+theme[cached_end]="#bfc5e8"
 
 # Mem/Disk available meter
-theme[available_start]="#5c3d56"
+theme[available_start]="#8d4c89"
 theme[available_mid]=""
-theme[available_end]="#e4bad9"
+theme[available_end]="#faadf1"
 
 # Mem/Disk used meter
 theme[used_start]="#93000a"
@@ -67,13 +67,13 @@ theme[used_end]="#ffb4ab"
 
 # Download/Upload/Process gradients
 theme[download_start]="#b8c4ff"
-theme[download_mid]="#c2c5dd"
-theme[download_end]="#e4bad9"
+theme[download_mid]="#bfc5e8"
+theme[download_end]="#faadf1"
 
 theme[upload_start]="#b8c4ff"
-theme[upload_mid]="#c2c5dd"
-theme[upload_end]="#e4bad9"
+theme[upload_mid]="#bfc5e8"
+theme[upload_end]="#faadf1"
 
 theme[process_start]="#b8c4ff"
-theme[process_mid]="#c2c5dd"
-theme[process_end]="#e4bad9"
+theme[process_mid]="#bfc5e8"
+theme[process_end]="#faadf1"

@@ -47,7 +47,8 @@ Item {
         "network_speed": [networkSpeedComp, networkSpeedComp],
         "updates": [updatesComp, updatesComp],
         "power_button": [powerButtonComp, powerButtonComp],
-        "visualizer": [visualizerComp, visualizerComp]
+        "visualizer": [visualizerComp, visualizerComp],
+        "bluetooth_devices": [bluetoothComp, bluetoothCompVert]
     })
 
     property list<string> primaryBackgroundComps: ["timer", "record_indicator", "screen_share_indicator"] // components that are mostly indicators
@@ -177,4 +178,6 @@ Item {
     Component { id: updatesComp; UpdatesButton {} }
     Component { id: powerButtonComp; PowerButton {} }
     Component { id: visualizerComp; Visualizer {} }
+    Component { id: bluetoothComp; BluetoothDevicesWidget {} }
+    Component { id: bluetoothCompVert; Vertical.VerticalBluetoothDevicesWidget {} }
 }

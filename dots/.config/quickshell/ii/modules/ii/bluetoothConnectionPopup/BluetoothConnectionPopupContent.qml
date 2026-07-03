@@ -46,9 +46,9 @@ Item {
 
     function getDeviceImageSource(device) {
         if (!device) return "";
-        let custom = Config.options.apps.bluetoothDeviceImages.find(d => d.mac === device.address);
+        let custom = Config.options.bluetoothDeviceImages.find(d => d.mac === device.address);
         if (custom) {
-            return Qt.resolvedUrl("../../../assets/images/devices/" + custom.image);
+            return "file://" + Directories.shellConfig + "/bluetooth_images/" + custom.image;
         }
         return "";
     }
@@ -66,24 +66,15 @@ Item {
     implicitWidth: popupWidth + 2 * Appearance.sizes.elevationMargin
     implicitHeight: contentLayout.implicitHeight + verticalPadding * 2 + 2 * Appearance.sizes.elevationMargin
 
-    // === ANIMATIONS ===
-    NumberAnimation on opacity {
-        from: 0; to: 1
-        duration: 350
-        easing.type: Easing.BezierSpline
-        easing.bezierCurve: Appearance.animationCurves.emphasizedDecel
-        running: true
+    // Expose a static, unscaled item for the window input mask to prevent coordinate bugs during scale
+    property alias staticMaskTarget: staticMaskTarget
+    Item {
+        id: staticMaskTarget
+        anchors {
+            fill: parent
+            margins: Appearance.sizes.elevationMargin
+        }
     }
-
-    NumberAnimation on scale {
-        from: 0.85; to: 1
-        duration: 400
-        easing.type: Easing.BezierSpline
-        easing.bezierCurve: Appearance.animationCurves.expressiveDefaultSpatial
-        running: true
-    }
-
-    transformOrigin: Item.TopRight
 
     // Shadow
     StyledRectangularShadow {
@@ -97,9 +88,47 @@ Item {
             margins: Appearance.sizes.elevationMargin
         }
         radius: Appearance.rounding.large
-        color: Appearance.m3colors.m3surfaceContainer
+        color: Config.options.appearance.transparency.popups ? Appearance.colors.colLayer0 : Appearance.m3colors.m3surfaceContainer
         border.width: 1
         border.color: Appearance.colors.colLayer0Border
+
+        // Animations applied on the card itself to keep root window input mapping clean
+        opacity: 0
+        scale: 0.85
+        transformOrigin: Item.TopRight
+
+        Component.onCompleted: {
+            entranceAnim.start()
+        }
+
+        ParallelAnimation {
+            id: entranceAnim
+            NumberAnimation {
+                target: contentBackground
+                property: "opacity"
+                from: 0; to: 1
+                duration: 350
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: Appearance.animationCurves.emphasizedDecel
+            }
+            NumberAnimation {
+                target: contentBackground
+                property: "scale"
+                from: 0.85; to: 1
+                duration: 400
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: Appearance.animationCurves.expressiveDefaultSpatial
+            }
+        }
+
+        // Prevent click-throughs to backgroundMa and dismissals when clicking inside the card
+        MouseArea {
+            anchors.fill: parent
+            onWheel: wheel => wheel.accepted = true
+            onClicked: mouse => mouse.accepted = true
+            onPressed: mouse => mouse.accepted = true
+            onReleased: mouse => mouse.accepted = true
+        }
 
         ColumnLayout {
             id: contentLayout
@@ -140,6 +169,7 @@ Item {
             Item {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 160
+                implicitHeight: 160
                 Layout.topMargin: 4
 
                 // Cookie shape background (centered)
@@ -237,18 +267,26 @@ Item {
                 }
             }
 
-            // === SOUNDCORE ANC MODE INDICATOR ===
+            // === HEADPHONE ANC MODE INDICATOR ===
             Loader {
-                active: root.device?.name === "Soundcore Life Q30"
+                active: SoundcoreService.isHeadsetSupported(root.device) || BudsService.isHeadsetSupported(root.device)
                 Layout.fillWidth: true
                 Layout.topMargin: 4
                 sourceComponent: RowLayout {
                     spacing: 8
+
+                    readonly property var service: {
+                        if (SoundcoreService.isHeadsetSupported(root.device)) return SoundcoreService;
+                        if (BudsService.isHeadsetSupported(root.device)) return BudsService;
+                        return null;
+                    }
+
                     MaterialSymbol {
                         text: {
-                            if (SoundcoreService.currentMode === "Normal") return "hearing";
-                            if (SoundcoreService.currentMode === "Transparency") return "visibility";
-                            if (SoundcoreService.currentMode === "NoiseCanceling") return "noise_control_off";
+                            let mode = parent.service ? parent.service.getModeForMac(root.device?.address) : "Normal";
+                            if (mode === "Normal") return "hearing";
+                            if (mode === "Transparency") return "visibility";
+                            if (mode === "NoiseCanceling") return "noise_control_off";
                             return "hearing";
                         }
                         iconSize: 18
@@ -256,9 +294,10 @@ Item {
                     }
                     StyledText {
                         text: {
-                            if (SoundcoreService.currentMode === "Normal") return Translation.tr("Normal");
-                            if (SoundcoreService.currentMode === "Transparency") return Translation.tr("Transparency");
-                            if (SoundcoreService.currentMode === "NoiseCanceling") return Translation.tr("ANC");
+                            let mode = parent.service ? parent.service.getModeForMac(root.device?.address) : "Normal";
+                            if (mode === "Normal") return Translation.tr("Normal");
+                            if (mode === "Transparency") return Translation.tr("Transparency");
+                            if (mode === "NoiseCanceling") return Translation.tr("ANC");
                             return Translation.tr("Normal");
                         }
                         font.pixelSize: Appearance.font.pixelSize.normal
@@ -279,6 +318,8 @@ Item {
                     id: disconnectBtnRect
                     Layout.preferredWidth: 80
                     Layout.preferredHeight: 40
+                    implicitWidth: 80
+                    implicitHeight: 40
                     radius: Appearance.rounding.full
                     color: disconnectMa.containsMouse
                         ? Appearance.colors.colErrorContainerHover
@@ -315,6 +356,7 @@ Item {
                     id: settingsBtnRect
                     Layout.fillWidth: true
                     Layout.preferredHeight: 40
+                    implicitHeight: 40
                     radius: Appearance.rounding.full
                     color: settingsMa.containsMouse
                         ? Appearance.colors.colSurfaceContainerHighestHover

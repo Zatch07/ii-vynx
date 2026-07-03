@@ -25,7 +25,8 @@ Singleton {
         { id: "network_speed", icon: "speed", title: "Network speed" },
         { id: "updates", icon: "update", title: "Updates" },
         { id: "power_button", icon: "power_settings_new", title: "Power button" },
-        { id: "visualizer", icon: "graphic_eq", title: "Visualizer" }
+        { id: "visualizer", icon: "graphic_eq", title: "Visualizer" },
+        { id: "bluetooth_devices", icon: "bluetooth", title: "Bluetooth devices" }
     ]
 
     property var extensionComponents: []
