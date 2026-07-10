@@ -12,8 +12,8 @@ MouseArea {
     id: root
     property bool vertical: false
     property bool hovered: false
-    implicitWidth: rowLayout.implicitWidth + 10 * 2.5
-    implicitHeight: rowLayout.implicitHeight + 10 * 2
+    implicitWidth: vertical ? Appearance.sizes.verticalBarWidth : (rowLoader.item?.implicitWidth ?? 0) + 6
+    implicitHeight: vertical ? (colLoader.item?.implicitHeight - 1 ?? 0) : Appearance.sizes.barHeight
 
     acceptedButtons: Qt.LeftButton | Qt.RightButton
     hoverEnabled: !Config.options.bar.tooltips.clickToShow
@@ -30,27 +30,101 @@ MouseArea {
         }
     }
 
-    GridLayout {
-        id: rowLayout
+    // Horizontal layout
+    Loader {
+        id: rowLoader
+        active: !root.vertical
+        visible: active
         anchors.centerIn: parent
+        sourceComponent: rowMaterial
 
-        columns: root.vertical ? 1 : 2
-        rows: root.vertical ? 2 : 1
+        Component {
+            id: rowMaterial
+            Rectangle {
+                id: pill
+                color: "transparent"
+                radius: Appearance.rounding.full
+                implicitHeight: 32
+                implicitWidth: pillRow.implicitWidth + 4 + 4 
 
-        MaterialSymbol {
-            fill: 0
-            text: Icons.getWeatherIcon(Weather.data.wCode) ?? "cloud"
-            iconSize: Appearance.font.pixelSize.large
-            color: Appearance.colors.colOnLayer1
-            Layout.alignment: root.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
+                RowLayout {
+                    id: pillRow
+                    anchors.centerIn: parent
+                    spacing: 6
+
+                    StyledText {
+                        font.pixelSize: Appearance.font.pixelSize.small
+                        color: Appearance.colors.colOnLayer1
+                        text: Weather.data?.temp ?? "--°"
+                        Layout.alignment: Qt.AlignVCenter
+                        leftPadding: 5
+                    }
+
+                    Rectangle {
+                        width: 25
+                        height: 25
+                        radius: height / 2
+                        color: Appearance.colors.colPrimary
+
+                        MaterialSymbol {
+                            anchors.centerIn: parent
+                            fill: 0
+                            text: Icons.getWeatherIcon(Weather.data.wCode) ?? "cloud"
+                            iconSize: Appearance.font.pixelSize.normal
+                            color: Appearance.colors.colOnPrimary
+                        }
+                    }
+                }
+            }
         }
+    }
 
-        StyledText {
-            visible: true
-            font.pixelSize: Appearance.font.pixelSize.small
-            color: Appearance.colors.colOnLayer1
-            text: Weather.data?.temp ?? "--°"
-            Layout.alignment: root.vertical ? Qt.AlignHCenter : Qt.AlignVCenter
+    // Vertical layout
+    Loader {
+        id: colLoader
+        active: root.vertical
+        visible: active
+        anchors.centerIn: parent
+        sourceComponent: colMaterial
+
+        Component {
+            id: colMaterial
+            Rectangle {
+                color: "transparent"
+                radius: Appearance.rounding.full
+                implicitWidth: 36
+                implicitHeight: pillCol.implicitHeight + 10
+
+                ColumnLayout {
+                    id: pillCol
+                    anchors.centerIn: parent
+                    spacing: 3
+
+                    StyledText {
+                        font.pixelSize: Appearance.font.pixelSize.small
+                        color: Appearance.colors.colOnLayer1
+                        text: (Weather.data?.temp ?? "--°").replace(/[CF]$/, "")
+                        Layout.alignment: Qt.AlignHCenter
+                        Layout.topMargin: 3
+                    }
+
+                    Rectangle {
+                        width: 25
+                        height: 25
+                        radius: height / 2
+                        color: Appearance.colors.colPrimary
+                        Layout.alignment: Qt.AlignHCenter
+
+                        MaterialSymbol {
+                            anchors.centerIn: parent
+                            fill: 0
+                            text: Icons.getWeatherIcon(Weather.data.wCode) ?? "cloud"
+                            iconSize: Appearance.font.pixelSize.normal
+                            color: Appearance.colors.colOnPrimary
+                        }
+                    }
+                }
+            }
         }
     }
 

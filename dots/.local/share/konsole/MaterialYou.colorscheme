@@ -1,20 +1,20 @@
 [Background]
-Color=16,17,22
+Color=25,18,13
 
 [BackgroundIntense]
-Color=22,22,27
+Color=29,21,16
 
 [BackgroundFaint]
-Color=73,76,98
+Color=98,70,54
 
 [Color0]
-Color=16,17,22
+Color=25,18,13
 
 [Color0Intense]
-Color=174,177,202
+Color=202,173,157
 
 [Color0Faint]
-Color=151,154,176
+Color=177,151,136
 
 [Color1]
 Color=244,172,182
@@ -23,7 +23,7 @@ Color=244,172,182
 Color=246,183,192
 
 [Color1Faint]
-Color=167,118,126
+Color=170,118,123
 
 [Color2]
 Color=193,227,183
@@ -32,16 +32,16 @@ Color=193,227,183
 Color=202,231,193
 
 [Color2Faint]
-Color=132,156,127
+Color=136,156,123
 
 [Color3]
-Color=241,223,190
+Color=242,223,190
 
 [Color3Intense]
-Color=243,227,199
+Color=244,227,199
 
 [Color3Faint]
-Color=164,153,132
+Color=169,153,128
 
 [Color4]
 Color=173,197,247
@@ -50,7 +50,7 @@ Color=173,197,247
 Color=184,204,248
 
 [Color4Faint]
-Color=118,135,171
+Color=122,136,168
 
 [Color5]
 Color=247,207,236
@@ -59,7 +59,7 @@ Color=247,207,236
 Color=248,213,239
 
 [Color5Faint]
-Color=169,142,164
+Color=172,143,160
 
 [Color6]
 Color=177,224,217
@@ -68,7 +68,7 @@ Color=177,224,217
 Color=188,227,222
 
 [Color6Faint]
-Color=121,153,151
+Color=125,154,147
 
 [Color7]
 Color=248,194,168
@@ -77,16 +77,16 @@ Color=248,194,168
 Color=249,202,180
 
 [Color7Faint]
-Color=169,133,117
+Color=173,133,113
 
 [Foreground]
-Color=215,219,249
+Color=249,214,195
 
 [ForegroundIntense]
-Color=221,225,255
+Color=255,219,200
 
 [ForegroundFaint]
-Color=192,196,222
+Color=223,191,174
 
 [General]
 Description=MaterialYou

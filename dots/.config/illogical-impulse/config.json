@@ -105,7 +105,7 @@
             "changeShellColor": false,
             "enableBackgroundAnimation": true,
             "syllable": {
-                "textHighlightStyle": 0
+                "textHighlightStyle": 1
             },
             "togglePerMonitor": true
         },
@@ -119,8 +119,15 @@
         },
         "thumbnailPath": "/home/zatch/Pictures/Wallpapers/WallpaperEngine/Watchcat[WE-3588262443]/preview.jpg",
         "transitionType": "radial",
-        "wallpaperPath": "/home/zatch/Pictures/Wallpapers/WallpaperEngine/Watchcat[WE-3588262443]",
+        "wallpaperPath": "/home/zatch/Pictures/Wallpapers/brown-abstract-3840x2160-26438.jpg",
         "widgets": {
+            "calendar": {
+                "animatedBorder": true,
+                "enable": false,
+                "placementStrategy": "leastBusy",
+                "x": 2248.5390625,
+                "y": 1059.67578125
+            },
             "clock": {
                 "cookie": {
                     "aiStyling": false,
@@ -162,35 +169,47 @@
                 "showOnlyWhenLocked": false,
                 "style": "cookie",
                 "styleLocked": "cookie",
-                "x": 2277.0859375,
-                "y": 292.9921875
+                "x": 619.8671875,
+                "y": 43.3359375
             },
-            "media": {
-                "backgroundShape": "Cookie12Sided",
-                "enable": true,
-                "glow": {
-                    "brightness": 100,
-                    "enable": false
-                },
-                "hideAllButtons": true,
-                "placementStrategy": "leastBusy",
-                "showPreviousToggle": true,
-                "tintArtCover": false,
-                "useAlbumColors": false,
-                "visualizer": {
-                    "blur": 2,
-                    "enable": true,
-                    "opacity": 0.5,
-                    "smoothing": 5
-                },
-                "x": 2110,
-                "y": 990
+            "customImage": {
+                "enable": false,
+                "path": "",
+                "placementStrategy": "free",
+                "shape": "Cookie4Sided",
+                "x": 462.6484375,
+                "y": 304.8125
             },
-            "weather": {
+            "images": {
                 "enable": false,
                 "placementStrategy": "free",
                 "x": 400,
                 "y": 100
+            },
+            "media": {
+                "animatedBorder": true,
+                "backgroundShape": "Puffy",
+                "enable": true,
+                "placementStrategy": "free",
+                "showControls": true,
+                "showLyrics": false,
+                "showTitles": false,
+                "x": 31.78515625,
+                "y": 824.28515625
+            },
+            "resources": {
+                "animatedBorder": true,
+                "enable": true,
+                "placementStrategy": "free",
+                "x": 324.25,
+                "y": 358.75
+            },
+            "weather": {
+                "animatedBorder": true,
+                "enable": true,
+                "placementStrategy": "free",
+                "x": 170.30859375,
+                "y": 608.3046875
             }
         },
         "wipeAngle": 0

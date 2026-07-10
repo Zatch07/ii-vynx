@@ -242,30 +242,49 @@ Singleton {
                     }
                     property JsonObject media: JsonObject {
                         property bool enable: true
+                        property bool showControls: true
+                        property bool showLyrics: false
+                        property bool showTitles: true
+                        property string backgroundShape: "Cookie4Sided"
                         property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
                         property real x: 800
-                        property real y: 100
-                        property bool useAlbumColors: true
-                        property bool hideAllButtons: false
-                        property bool showPreviousToggle: true
-                        property bool tintArtCover: false
-                        property string backgroundShape: "Circle"  // Options: MaterialShape.Shape enum values as string
-                        property JsonObject glow: JsonObject {
-                            property bool enable: true
-                            property real brightness: 10
-                        }
-                        property JsonObject visualizer: JsonObject {
-                            property bool enable: false
-                            property real opacity: 0.15
-                            property int smoothing: 2
-                            property int blur: 1
-                        }
+                        property real y: 500
+                        property bool animatedBorder: true
                     }
                     property JsonObject weather: JsonObject {
                         property bool enable: false
                         property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
                         property real x: 400
                         property real y: 100
+                        property bool animatedBorder: true
+                    }
+                    property JsonObject calendar: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free" // "free", "leastBusy", "mostBusy"
+                        property real x: 400
+                        property real y: 100
+                        property bool animatedBorder: true
+                    }
+                    property JsonObject images: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 400
+                        property real y: 100
+                    }
+                    property JsonObject customImage: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 400
+                        property real y: 100
+                        property string path: ""
+                        property string shape: "Cookie4Sided"
+                    }
+                    property JsonObject resources: JsonObject {
+                        property bool enable: false
+                        property string placementStrategy: "free"
+                        property real x: 400
+                        property real y: 100
+                        property bool animatedBorder: true
                     }
                 }
                 property bool animateWallpaperChanges: true

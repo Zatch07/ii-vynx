@@ -978,16 +978,25 @@ ContentPage {
                 ]
             }
         }
+        ConfigRow {
+            uniform: true
+            ConfigSwitch {
+                buttonIcon: "animation"
+                text: Translation.tr("Animated Border")
+                checked: Config.options.background.widgets.weather.animatedBorder
+                onCheckedChanged: {
+                    Config.options.background.widgets.weather.animatedBorder = checked;
+                }
+            }
+        }
     }
 
     ContentSection {
         icon: "music_cast"
         title: Translation.tr("Widget: Media")
-        tooltip: Translation.tr("You can reset the media player by middle-clicking on the widget in case of media source errors")
 
         ConfigRow {
             Layout.fillWidth: true
-
             ConfigSwitch {
                 Layout.fillWidth: false
                 buttonIcon: "check"
@@ -997,24 +1006,7 @@ ContentPage {
                     Config.options.background.widgets.media.enable = checked;
                 }
             }
-            
-            RippleButtonWithShape {
-                shapeString: Config.options.background.widgets.media.backgroundShape
-                implicitWidth: 60
-                extraIcon: "edit"
-
-                onClicked: {
-                    mediaBackgroundShapeLoader.active = !mediaBackgroundShapeLoader.active;
-                }
-                StyledToolTip {
-                    text: Translation.tr("Edit the material shape")
-                }
-            }
-
-            Item {
-                Layout.fillWidth: true
-            }
-
+            Item { Layout.fillWidth: true }
             ConfigSelectionArray {
                 Layout.fillWidth: false
                 currentValue: Config.options.background.widgets.media.placementStrategy
@@ -1022,178 +1014,195 @@ ContentPage {
                     Config.options.background.widgets.media.placementStrategy = newValue;
                 }
                 options: [
-                    {
-                        displayName: Translation.tr("Draggable"),
-                        icon: "drag_pan",
-                        value: "free"
-                    },
-                    {
-                        displayName: Translation.tr("Least busy"),
-                        icon: "category",
-                        value: "leastBusy"
-                    },
-                    {
-                        displayName: Translation.tr("Most busy"),
-                        icon: "shapes",
-                        value: "mostBusy"
-                    }
+                    { displayName: Translation.tr("Draggable"), icon: "drag_pan", value: "free" },
+                    { displayName: Translation.tr("Least busy"), icon: "category", value: "leastBusy" },
+                    { displayName: Translation.tr("Most busy"), icon: "shapes", value: "mostBusy" }
                 ]
             }
         }
+        ConfigRow {
+            uniform: true
+            ConfigSwitch {
+                buttonIcon: "skip_next"
+                text: Translation.tr("Show Controls")
+                checked: Config.options.background.widgets.media.showControls
+                onCheckedChanged: {
+                    Config.options.background.widgets.media.showControls = checked;
+                }
+            }
+            ConfigSwitch {
+                buttonIcon: "lyrics"
+                text: Translation.tr("Show Lyrics")
+                checked: Config.options.background.widgets.media.showLyrics
+                onCheckedChanged: {
+                    Config.options.background.widgets.media.showLyrics = checked;
+                }
+            }
+            ConfigSwitch {
+                buttonIcon: "title"
+                text: Translation.tr("Show Titles")
+                checked: Config.options.background.widgets.media.showTitles
+                onCheckedChanged: {
+                    Config.options.background.widgets.media.showTitles = checked;
+                }
+            }
+        }
+        ConfigRow {
+            uniform: true
+            ConfigSwitch {
+                buttonIcon: "animation"
+                text: Translation.tr("Animated Border")
+                checked: Config.options.background.widgets.media.animatedBorder
+                onCheckedChanged: {
+                    Config.options.background.widgets.media.animatedBorder = checked;
+                }
+            }
+        }
+    }
 
+    ContentSection {
+        icon: "calendar_month"
+        title: Translation.tr("Widget: Calendar")
 
-        Loader { 
-            id: mediaBackgroundShapeLoader
-            active: false
-            visible: active
+        ConfigRow {
             Layout.fillWidth: true
-            sourceComponent: ContentSubsection {
-                title: Translation.tr("Background shape")
-                
-                ConfigSelectionArray {
-                    currentValue: Config.options.background.widgets.media.backgroundShape
-                    onSelected: newValue => {
-                        Config.options.background.widgets.media.backgroundShape = newValue;
-                    }
-                    options: ([ 
-                        "Circle", "Square", "Slanted", "Arch", "Arrow", "SemiCircle", "Oval", "Pill", "Triangle",
-                        "Diamond", "ClamShell", "Pentagon", "Gem", "Sunny", "VerySunny", "Cookie4Sided", "Cookie6Sided", 
-                        "Cookie7Sided", "Cookie9Sided", "Cookie12Sided", "Ghostish", "Clover4Leaf", "Clover8Leaf", "Burst", 
-                        "SoftBurst", "Flower", "Puffy", "PuffyDiamond", "PixelCircle", "Bun", "Heart" 
-                    ]).map(icon => { 
-                        return { 
-                            displayName: "", 
-                            shape: icon, 
-                            value: icon 
-                        } 
-                    })
+            ConfigSwitch {
+                Layout.fillWidth: false
+                buttonIcon: "check"
+                text: Translation.tr("Enable")
+                checked: Config.options.background.widgets.calendar.enable
+                onCheckedChanged: {
+                    Config.options.background.widgets.calendar.enable = checked;
                 }
             }
+            Item { Layout.fillWidth: true }
+            ConfigSelectionArray {
+                Layout.fillWidth: false
+                currentValue: Config.options.background.widgets.calendar.placementStrategy
+                onSelected: newValue => {
+                    Config.options.background.widgets.calendar.placementStrategy = newValue;
+                }
+                options: [
+                    { displayName: Translation.tr("Draggable"), icon: "drag_pan", value: "free" },
+                    { displayName: Translation.tr("Least busy"), icon: "category", value: "leastBusy" },
+                    { displayName: Translation.tr("Most busy"), icon: "shapes", value: "mostBusy" }
+                ]
+            }
         }
-
         ConfigRow {
             uniform: true
             ConfigSwitch {
-                buttonIcon: "opacity"
-                text: Translation.tr("Use album colors")
-                checked: Config.options.background.widgets.media.useAlbumColors
+                buttonIcon: "animation"
+                text: Translation.tr("Animated Border")
+                checked: Config.options.background.widgets.calendar.animatedBorder
                 onCheckedChanged: {
-                    Config.options.background.widgets.media.useAlbumColors = checked;
-                }
-            }
-            ConfigSwitch {
-                buttonIcon: "colors"
-                text: Translation.tr("Tint art cover")
-                checked: Config.options.background.widgets.media.tintArtCover
-                onCheckedChanged: {
-                    Config.options.background.widgets.media.tintArtCover = checked;
+                    Config.options.background.widgets.calendar.animatedBorder = checked;
                 }
             }
         }
+    }
 
+    ContentSection {
+        icon: "image"
+        title: Translation.tr("Widget: Image Converter")
+
+        ConfigRow {
+            Layout.fillWidth: true
+            ConfigSwitch {
+                Layout.fillWidth: false
+                buttonIcon: "check"
+                text: Translation.tr("Enable")
+                checked: Config.options.background.widgets.images.enable
+                onCheckedChanged: {
+                    Config.options.background.widgets.images.enable = checked;
+                }
+            }
+            Item { Layout.fillWidth: true }
+            ConfigSelectionArray {
+                Layout.fillWidth: false
+                currentValue: Config.options.background.widgets.images.placementStrategy
+                onSelected: newValue => {
+                    Config.options.background.widgets.images.placementStrategy = newValue;
+                }
+                options: [
+                    { displayName: Translation.tr("Draggable"), icon: "drag_pan", value: "free" },
+                    { displayName: Translation.tr("Least busy"), icon: "category", value: "leastBusy" },
+                    { displayName: Translation.tr("Most busy"), icon: "shapes", value: "mostBusy" }
+                ]
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "wallpaper"
+        title: Translation.tr("Widget: Custom Image")
+
+        ConfigRow {
+            Layout.fillWidth: true
+            ConfigSwitch {
+                Layout.fillWidth: false
+                buttonIcon: "check"
+                text: Translation.tr("Enable")
+                checked: Config.options.background.widgets.customImage.enable
+                onCheckedChanged: {
+                    Config.options.background.widgets.customImage.enable = checked;
+                }
+            }
+            Item { Layout.fillWidth: true }
+            ConfigSelectionArray {
+                Layout.fillWidth: false
+                currentValue: Config.options.background.widgets.customImage.placementStrategy
+                onSelected: newValue => {
+                    Config.options.background.widgets.customImage.placementStrategy = newValue;
+                }
+                options: [
+                    { displayName: Translation.tr("Draggable"), icon: "drag_pan", value: "free" },
+                    { displayName: Translation.tr("Least busy"), icon: "category", value: "leastBusy" },
+                    { displayName: Translation.tr("Most busy"), icon: "shapes", value: "mostBusy" }
+                ]
+            }
+        }
+    }
+
+    ContentSection {
+        icon: "memory"
+        title: Translation.tr("Widget: Resources")
+
+        ConfigRow {
+            Layout.fillWidth: true
+            ConfigSwitch {
+                Layout.fillWidth: false
+                buttonIcon: "check"
+                text: Translation.tr("Enable")
+                checked: Config.options.background.widgets.resources.enable
+                onCheckedChanged: {
+                    Config.options.background.widgets.resources.enable = checked;
+                }
+            }
+            Item { Layout.fillWidth: true }
+            ConfigSelectionArray {
+                Layout.fillWidth: false
+                currentValue: Config.options.background.widgets.resources.placementStrategy
+                onSelected: newValue => {
+                    Config.options.background.widgets.resources.placementStrategy = newValue;
+                }
+                options: [
+                    { displayName: Translation.tr("Draggable"), icon: "drag_pan", value: "free" },
+                    { displayName: Translation.tr("Least busy"), icon: "category", value: "leastBusy" },
+                    { displayName: Translation.tr("Most busy"), icon: "shapes", value: "mostBusy" }
+                ]
+            }
+        }
         ConfigRow {
             uniform: true
             ConfigSwitch {
-                buttonIcon: "block"
-                text: Translation.tr("Hide all controls")
-                checked: Config.options.background.widgets.media.hideAllButtons
+                buttonIcon: "animation"
+                text: Translation.tr("Animated Border")
+                checked: Config.options.background.widgets.resources.animatedBorder
                 onCheckedChanged: {
-                    Config.options.background.widgets.media.hideAllButtons = checked;
-                }
-                StyledToolTip {
-                    text: Translation.tr("Buttons will only be visible on hover")
+                    Config.options.background.widgets.resources.animatedBorder = checked;
                 }
             }
-            ConfigSwitch {
-                buttonIcon: "skip_previous"
-                text: Translation.tr("Show previous toggle")
-                checked: Config.options.background.widgets.media.showPreviousToggle
-                onCheckedChanged: {
-                    Config.options.background.widgets.media.showPreviousToggle = checked;
-                }
-            }
-        }
-        ContentSubsection {
-            title: Translation.tr("Glow effect")
-            ConfigRow {
-                uniform: true
-                ConfigSwitch {
-                    buttonIcon: "backlight_high"
-                    text: Translation.tr("Enable")
-                    checked: Config.options.background.widgets.media.glow.enable
-                    onCheckedChanged: {
-                        Config.options.background.widgets.media.glow.enable = checked;
-                    }
-                }
-                ConfigSpinBox {
-                    from: 5
-                    to: 100
-                    stepSize: 5
-                    icon: "brightness_5"
-                    text: Translation.tr("Brightness (%)")
-                    value: Config.options.background.widgets.media.glow.brightness
-                    onValueChanged: {
-                        Config.options.background.widgets.media.glow.brightness = value;
-                    }
-                }
-            }
-        }
-        ContentSubsection {
-            title: Translation.tr("Visualizer")
-
-            ConfigRow {
-                uniform: true
-
-                ConfigSwitch {
-                    buttonIcon: "bar_chart"
-                    text: Translation.tr("Enable")
-                    checked: Config.options.background.widgets.media.visualizer.enable
-                    onCheckedChanged: {
-                        Config.options.background.widgets.media.visualizer.enable = checked;
-                    }
-                }
-                
-                ConfigSpinBox {
-                    from: 0
-                    to: 100
-                    stepSize: 5
-                    icon: "opacity"
-                    text: Translation.tr("Opacity (%)")
-                    value: Config.options.background.widgets.media.visualizer.opacity * 100
-                    onValueChanged: {
-                        Config.options.background.widgets.media.visualizer.opacity = value / 100;
-                    }
-                }
-            }
-            
-            ConfigRow {
-                uniform: true
-                
-                ConfigSpinBox {
-                    from: 0
-                    to: 5
-                    stepSize: 1
-                    icon: "rounded_corner"
-                    text: Translation.tr("Smoothing")
-                    value: Config.options.background.widgets.media.visualizer.smoothing
-                    onValueChanged: {
-                        Config.options.background.widgets.media.visualizer.smoothing = value;
-                    }
-                }
-
-                ConfigSpinBox {
-                    from: 0
-                    to: 10
-                    stepSize: 1
-                    icon: "blur_on"
-                    text: Translation.tr("Blur")
-                    value: Config.options.background.widgets.media.visualizer.blur
-                    onValueChanged: {
-                        Config.options.background.widgets.media.visualizer.blur = value;
-                    }
-                }
-            }
-
         }
     }
 }

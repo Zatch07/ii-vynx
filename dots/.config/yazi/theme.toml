@@ -1,145 +1,145 @@
 [app]
-overall = { bg = "#121318" }
+overall = { bg = "#19120d" }
 
 [manager]
-cwd = { fg = "#bfc5e8" }
+cwd = { fg = "#f1bb9d" }
 
 # Hovered
-hovered         = { fg = "#121318", bg = "#b8c4ff" }
+hovered         = { fg = "#19120d", bg = "#ffb68c" }
 preview_hovered = { underline = true }
 
 # Find
-find_keyword  = { fg = "#faadf1", italic = true }
-find_position = { fg = "#b8c4ff", bg = "reset", italic = true }
+find_keyword  = { fg = "#c9cd5e", italic = true }
+find_position = { fg = "#ffb68c", bg = "reset", italic = true }
 
 # Marker
-marker_copied   = { fg = "#bfc5e8", bg = "#bfc5e8" }
+marker_copied   = { fg = "#f1bb9d", bg = "#f1bb9d" }
 marker_cut      = { fg = "#ffb4ab", bg = "#ffb4ab" }
-marker_marked   = { fg = "#b8c4ff", bg = "#b8c4ff" }
-marker_selected = { fg = "#b8c4ff", bg = "#b8c4ff" }
+marker_marked   = { fg = "#ffb68c", bg = "#ffb68c" }
+marker_selected = { fg = "#ffb68c", bg = "#ffb68c" }
 
 # Tab
-tab_active   = { fg = "#121318", bg = "#e3e1e8", bold = true }
-tab_inactive = { fg = "#e3e1e8", bg = "#454651" }
+tab_active   = { fg = "#19120d", bg = "#f0dfd8", bold = true }
+tab_inactive = { fg = "#f0dfd8", bg = "#54433a" }
 
 # Count
-count_copied   = { fg = "#121318", bg = "#bfc5e8" }
-count_cut      = { fg = "#121318", bg = "#ffb4ab" }
-count_selected = { fg = "#121318", bg = "#b8c4ff" }
+count_copied   = { fg = "#19120d", bg = "#f1bb9d" }
+count_cut      = { fg = "#19120d", bg = "#ffb4ab" }
+count_selected = { fg = "#19120d", bg = "#ffb68c" }
 
 # Border
 border_symbol = "│"
-border_style  = { fg = "#454651" }
+border_style  = { fg = "#54433a" }
 
 [mode]
-normal_main = { fg = "#121318", bg = "#b8c4ff", bold = true }
-normal_alt  = { fg = "#b8c4ff", bg = "#121318"}
+normal_main = { fg = "#19120d", bg = "#ffb68c", bold = true }
+normal_alt  = { fg = "#ffb68c", bg = "#19120d"}
 
-select_main = { fg = "#121318", bg = "#bfc5e8", bold = true }
-select_alt  = { fg = "#bfc5e8", bg = "#121318"}
+select_main = { fg = "#19120d", bg = "#f1bb9d", bold = true }
+select_alt  = { fg = "#f1bb9d", bg = "#19120d"}
 
-unset_main  = { fg = "#121318", bg = "#faadf1", bold = true }
-unset_alt   = { fg = "#faadf1", bg = "#121318"}
+unset_main  = { fg = "#19120d", bg = "#c9cd5e", bold = true }
+unset_alt   = { fg = "#c9cd5e", bg = "#19120d"}
 
 [status]
 separator_open  = ""
 separator_close = ""
-separator_style = { fg = "#454651" }
+separator_style = { fg = "#54433a" }
 progress_label  = { fg = "#ffffff", bold = true }
-progress_normal = { fg = "#bfc5e8", bg = "#454651" }
-progress_error  = { fg = "#faadf1", bg = "#ffb4ab" }
+progress_normal = { fg = "#f1bb9d", bg = "#54433a" }
+progress_error  = { fg = "#c9cd5e", bg = "#ffb4ab" }
 
 [input]
-border   = { fg = "#b8c4ff" }
+border   = { fg = "#ffb68c" }
 title    = {}
 value    = {}
 selected = { reversed = true }
 
 [pick]
-border   = { fg = "#b8c4ff" }
-active   = { fg = "#bfc5e8" }
+border   = { fg = "#ffb68c" }
+active   = { fg = "#f1bb9d" }
 inactive = {}
 
 [completion]
-border   = { fg = "#b8c4ff" }
-active   = { bg = "#454651" }
+border   = { fg = "#ffb68c" }
+active   = { bg = "#54433a" }
 inactive = {}
 
 [tasks]
-border  = { fg = "#b8c4ff" }
+border  = { fg = "#ffb68c" }
 title   = {}
-hovered = { fg = "#bfc5e8", bold = true }
+hovered = { fg = "#f1bb9d", bold = true }
 
 [which]
-mask            = { bg = "#121318" }
-cand            = { fg = "#bfc5e8" }
-rest            = { fg = "#8f909c" }
-desc            = { fg = "#b8c4ff" }
+mask            = { bg = "#19120d" }
+cand            = { fg = "#f1bb9d" }
+rest            = { fg = "#a28c81" }
+desc            = { fg = "#ffb68c" }
 separator       = "  "
-separator_style = { fg = "#38393e" }
+separator_style = { fg = "#413732" }
 
 [notify]
-title_info  = { fg = "#bfc5e8" }
-title_warn  = { fg = "#faadf1" }
+title_info  = { fg = "#f1bb9d" }
+title_warn  = { fg = "#c9cd5e" }
 title_error = { fg = "#ffb4ab" }
 
 [filetype]
 rules = [
 	# Media
-	{ mime = "image/*", fg = "#faadf1" },
-	{ mime = "{audio,video}/*", fg = "#bfc5e8" },
+	{ mime = "image/*", fg = "#c9cd5e" },
+	{ mime = "{audio,video}/*", fg = "#f1bb9d" },
 
 	# Archives
 	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ffb4ab" },
 
 	# Documents
-	{ mime = "application/{pdf,doc,rtf}", fg = "#bfc5e8" },
+	{ mime = "application/{pdf,doc,rtf}", fg = "#f1bb9d" },
 
 	# Virtual file system
-	{ mime = "vfs/{absent,stale}", fg = "#454651" },
+	{ mime = "vfs/{absent,stale}", fg = "#54433a" },
 
 	# Special file
 	{ url = "*", is = "orphan", bg = "#ffb4ab" },
-	{ url = "*", is = "exec"  , fg = "#b8c4ff" },
+	{ url = "*", is = "exec"  , fg = "#ffb68c" },
 
 	# Dummy file
 	{ url = "*", is = "dummy", bg = "#ffb4ab" },
 	{ url = "*/", is = "dummy", bg = "#ffb4ab" },
 
 	# Fallback Directory
-	{ url = "*/", fg = "#b8c4ff" },
+	{ url = "*/", fg = "#ffb68c" },
 ]
 
 [icon]
 dirs = [
-	{ name = ".config", text = "", fg = "#b8c4ff" },
-	{ name = ".git", text = "", fg = "#b8c4ff" },
-	{ name = ".github", text = "", fg = "#b8c4ff" },
-	{ name = ".npm", text = "", fg = "#b8c4ff" },
-	{ name = "Desktop", text = "", fg = "#b8c4ff" },
-	{ name = "Development", text = "", fg = "#b8c4ff" },
-	{ name = "Documents", text = "", fg = "#b8c4ff" },
-	{ name = "Downloads", text = "", fg = "#b8c4ff" },
-	{ name = "Library", text = "", fg = "#b8c4ff" },
-	{ name = "Movies", text = "", fg = "#b8c4ff" },
-	{ name = "Music", text = "", fg = "#b8c4ff" },
-	{ name = "Pictures", text = "", fg = "#b8c4ff" },
-	{ name = "Public", text = "", fg = "#b8c4ff" },
-	{ name = "Videos", text = "", fg = "#b8c4ff" },
+	{ name = ".config", text = "", fg = "#ffb68c" },
+	{ name = ".git", text = "", fg = "#ffb68c" },
+	{ name = ".github", text = "", fg = "#ffb68c" },
+	{ name = ".npm", text = "", fg = "#ffb68c" },
+	{ name = "Desktop", text = "", fg = "#ffb68c" },
+	{ name = "Development", text = "", fg = "#ffb68c" },
+	{ name = "Documents", text = "", fg = "#ffb68c" },
+	{ name = "Downloads", text = "", fg = "#ffb68c" },
+	{ name = "Library", text = "", fg = "#ffb68c" },
+	{ name = "Movies", text = "", fg = "#ffb68c" },
+	{ name = "Music", text = "", fg = "#ffb68c" },
+	{ name = "Pictures", text = "", fg = "#ffb68c" },
+	{ name = "Public", text = "", fg = "#ffb68c" },
+	{ name = "Videos", text = "", fg = "#ffb68c" },
 ]
 conds = [
 	# Special files
-	{ if = "orphan", text = "", fg = "#e3e1e8" },
-	{ if = "link", text = "", fg = "#c5c5d2" },
-	{ if = "block", text = "", fg = "#faadf1" },
-	{ if = "char", text = "", fg = "#faadf1" },
-	{ if = "fifo", text = "", fg = "#faadf1" },
-	{ if = "sock", text = "", fg = "#faadf1" },
-	{ if = "sticky", text = "", fg = "#faadf1" },
+	{ if = "orphan", text = "", fg = "#f0dfd8" },
+	{ if = "link", text = "", fg = "#dac2b5" },
+	{ if = "block", text = "", fg = "#c9cd5e" },
+	{ if = "char", text = "", fg = "#c9cd5e" },
+	{ if = "fifo", text = "", fg = "#c9cd5e" },
+	{ if = "sock", text = "", fg = "#c9cd5e" },
+	{ if = "sticky", text = "", fg = "#c9cd5e" },
 	{ if = "dummy", text = "", fg = "#ffb4ab" },
 
 	# Fallback
-	{ if = "dir", text = "", fg = "#b8c4ff" },
-	{ if = "exec", text = "", fg = "#b8c4ff" },
-	{ if = "!dir", text = "", fg = "#b8c4ff" },
+	{ if = "dir", text = "", fg = "#ffb68c" },
+	{ if = "exec", text = "", fg = "#ffb68c" },
+	{ if = "!dir", text = "", fg = "#ffb68c" },
 ]
