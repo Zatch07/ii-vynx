@@ -428,7 +428,6 @@ install_apps() {
         discord-canary
         vencord-hook
         vencord-installer
-        ferdium
         antigravity-ide
         spotify-launcher
         spicetify
